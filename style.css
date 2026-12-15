@@ -128,7 +128,7 @@ nav a:hover {
     linear-gradient(
       to bottom,
       var(--bg) 0%,
-      transparent 20%,
+      transparent 50%,
       transparent 70%,
       var(--bg) 100%
     ),
