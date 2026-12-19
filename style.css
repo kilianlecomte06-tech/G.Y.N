@@ -6,6 +6,8 @@
   --accent: #9c1c1c;
   --brass: #7d6e4d;
   --line: #232325;
+  /* >>> Remontée du logo : augmente la valeur pour le monter, diminue pour le descendre */
+  --logo-lift: clamp(28px, 8vh, 90px);
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -134,11 +136,12 @@ nav a:hover {
     ),
     linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
     url("./images/fondPresentation.jpg") center/cover no-repeat;
-  min-height: 90vh;
+  min-height: calc(100vh - 52px);
+  min-height: calc(100svh - 52px);
   display: grid;
   place-items: center;
   text-align: center;
-  padding: 60px 20px 90px;
+  padding: 40px 20px;
   position: relative;
   overflow: hidden;
 }
@@ -148,7 +151,7 @@ nav a:hover {
   width: min(720px, 130vw);
   aspect-ratio: 1;
   left: 50%;
-  top: 48%;
+  top: calc(50% - var(--logo-lift));
   translate: -50% -50%;
   background: radial-gradient(
     circle,
@@ -174,6 +177,8 @@ nav a:hover {
 .hero > div {
   position: relative;
   z-index: 1;
+  width: 100%;
+  translate: 0 calc(-1 * var(--logo-lift));
 }
 @keyframes breathe {
   0%,
@@ -217,6 +222,8 @@ h1 {
   width: min(560px, 88vw);
   height: auto;
   margin: 18px auto 0;
+  position: relative;
+  left: 0;
   animation:
     wake 1.6s both,
     glitch 9s 4s infinite;
